@@ -7,7 +7,7 @@ const PRACTITIONERS = [
         title: "Holistic Physician & Clinic Founder",
         department: "primary",
         experience: "14+ Years Experience",
-        image: "f1.webp",
+        image: "img/evelyn-reed.webp",
         specialties: ["Integrative Medicine", "Preventative Health", "Chronic Illness Management"],
         bio: "Dedicated to combining evidence-based clinical medicine with holistic wellness strategies for long-term health."
     },
@@ -17,7 +17,7 @@ const PRACTITIONERS = [
         title: "Registered Clinical Dietitian",
         department: "nutrition",
         experience: "9+ Years Experience",
-        image: "m1.webp",
+        image: "img/david-bamidele.webp",
         specialties: ["Gut Health", "Metabolic Nutrition", "Personalized Meal Planning"],
         bio: "Helping clients transform their health from the inside out through targeted medical nutrition and lifestyle balance."
     },
@@ -27,7 +27,7 @@ const PRACTITIONERS = [
         title: "Licensed Mental Health Counselor",
         department: "mental-health",
         experience: "11+ Years Experience",
-        image: "f2.webp",
+        image: "img/sofia-lopez.webp",
         specialties: ["Cognitive Behavioral Therapy (CBT)", "Mindfulness", "Stress Reduction"],
         bio: "Providing compassionate, confidential therapy to help patients cultivate resilience and emotional well-being."
     },
@@ -37,7 +37,7 @@ const PRACTITIONERS = [
         title: "Lead Therapeutic Bodywork Specialist",
         department: "bodywork",
         experience: "12+ Years Experience",
-        image: "m2.webp",
+        image: "img/james-oconnell.webp",
         specialties: ["Deep Tissue Therapy", "Myofascial Release", "Post-Injury Rehabilitation"],
         bio: "Specializing in targeted neuromuscular massage and bodywork to relieve physical pain and restore joint mobility."
     }

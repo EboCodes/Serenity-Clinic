@@ -1,322 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Serenity Wellness Clinic - Integrated Healthcare & Patient Care</title>
-    <meta name="description" content="Serenity Wellness Clinic offers compassionate, integrated healthcare blending clinical medicine, nutrition, mental health therapy, and bodywork.">
-    
-    <!-- Schema.org JSON-LD -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalClinic",
-      "name": "Serenity Wellness Clinic",
-      "image": "hero.webp",
-      "medicalSpecialty": ["Integrative Medicine", "Clinical Nutrition", "Mental Health", "Therapeutic Bodywork"],
-      "priceRange": "$$"
-    }
-    </script>
-
-    <!-- Google Fonts & FontAwesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Custom Stylesheet -->
-    <link rel="stylesheet" href="css/clinic-styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serenity Wellness Clinic · Medicine, nutrition, therapy and bodywork under one roof</title>
+  <meta name="description" content="Serenity Wellness Clinic brings a physician, a dietitian, a counsellor and a bodywork therapist together. Answer three questions to find where to start, then request an appointment.">
+  <meta property="og:title" content="Serenity Wellness Clinic">
+  <meta property="og:description" content="Care that looks at all of you.">
+  <meta property="og:image" content="img/evelyn-reed.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="min-h-screen flex flex-col antialiased bg-[#FAF8F4] text-slate-800">
+<body>
 
-    <!-- Header & Glass Navigation -->
-    <header class="glass-header sticky top-0 z-40 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                
-                <!-- Logo -->
-                <a href="#home" class="flex items-center space-x-2 text-2xl font-bold tracking-tight text-teal-800">
-                    <span class="h-10 w-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-xl shadow-md">
-                        <i class="fa-solid fa-seedling"></i>
-                    </span>
-                    <span class="font-handwriting text-3xl text-teal-800">Serenity <span class="text-terracotta">Wellness</span></span>
-                </a>
+<header class="bar">
+  <a href="#top" class="mark">Serenity <span>Wellness Clinic</span></a>
+  <nav aria-label="Main">
+    <a href="#care">Care</a>
+    <a href="#people">Practitioners</a>
+    <a href="#start">Find your start</a>
+    <a href="#start" class="bar-action">Request an appointment</a>
+  </nav>
+</header>
 
-                <!-- Desktop Links -->
-                <nav class="hidden md:flex items-center space-x-8 text-xs uppercase font-bold tracking-wider text-slate-600">
-                    <a href="#home" class="hover:text-teal-700 transition">Home</a>
-                    <a href="#about" class="hover:text-teal-700 transition">Mission</a>
-                    <a href="#practitioners" class="hover:text-teal-700 transition">Practitioners</a>
-                    <a href="#services" class="hover:text-teal-700 transition">Services</a>
-                    <a href="#quiz" class="hover:text-teal-700 transition">Wellness Quiz</a>
-                    <a href="#contact" class="hover:text-teal-700 transition">Contact</a>
-                </nav>
+<main id="top">
 
-                <!-- Action CTA -->
-                <div class="hidden md:block">
-                    <button onclick="openBookingModal()" class="px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl text-white bg-teal-600 hover:bg-teal-700 transition shadow-md">
-                        Book Appointment
-                    </button>
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <button id="mobileMenuBtn" class="md:hidden p-2 text-slate-700 hover:text-teal-700">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Drawer Menu -->
-        <div id="mobileMenu" class="hidden md:hidden bg-[#FAF8F4] border-b border-slate-200 px-4 pt-3 pb-6 space-y-3">
-            <a href="#home" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="block py-2 text-sm font-semibold text-slate-700">Home</a>
-            <a href="#about" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="block py-2 text-sm font-semibold text-slate-700">Mission</a>
-            <a href="#practitioners" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="block py-2 text-sm font-semibold text-slate-700">Practitioners</a>
-            <a href="#services" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="block py-2 text-sm font-semibold text-slate-700">Services</a>
-            <a href="#quiz" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="block py-2 text-sm font-semibold text-slate-700">Wellness Quiz</a>
-            <button onclick="openBookingModal(); document.getElementById('mobileMenu').classList.add('hidden')" class="w-full mt-2 px-4 py-3 text-xs font-bold uppercase tracking-wider rounded-xl text-white bg-teal-600">
-                Book Appointment
-            </button>
-        </div>
-    </header>
-
-    <main class="flex-grow">
-
-        <!-- HERO SECTION -->
-        <section id="home" class="relative py-20 sm:py-28 bg-slate-900 text-white overflow-hidden">
-            <img src="hero.webp" onerror="this.onerror=null; this.src='https://placehold.co/1200x600/0f766e/ffffff?text=Serenity+Wellness';" alt="Serenity Clinic Hero" class="absolute inset-0 w-full h-full object-cover opacity-35">
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent"></div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                <span class="text-xs font-bold uppercase tracking-widest text-teal-400 bg-teal-950/60 px-4 py-1.5 rounded-full border border-teal-500/30 inline-block mb-4">
-                    Integrated Healthcare & Patient Care
-                </span>
-                
-                <h1 class="text-4xl sm:text-6xl font-handwriting font-bold mb-4 leading-tight text-amber-100">
-                    Your Journey to Wholeness Starts Here
-                </h1>
-                
-                <p class="text-base sm:text-xl text-slate-200 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
-                    Experience compassionate healthcare blending clinical medicine, nutrition, mental health therapy, and therapeutic bodywork.
-                </p>
-
-                <div class="flex flex-wrap justify-center gap-4">
-                    <button onclick="openBookingModal()" class="px-8 py-3.5 bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-xl">
-                        Schedule Appointment
-                    </button>
-                    <a href="#quiz" class="px-8 py-3.5 bg-white/90 hover:bg-white text-slate-900 font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-lg">
-                        Take Wellness Quiz
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- MISSION SECTION -->
-        <section id="about" class="py-16 sm:py-24">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-xl h-80 sm:h-96">
-                        <img src="h.webp" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f766e/ffffff?text=Serenity+Clinic';" alt="Holistic Wellness" class="w-full h-full object-cover">
-                    </div>
-
-                    <div class="space-y-6">
-                        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Our Clinical Philosophy</span>
-                        <h2 class="text-3xl sm:text-5xl font-handwriting font-bold text-slate-900">Healthcare Built Around Complete Well-being</h2>
-                        <p class="text-slate-600 text-base leading-relaxed">
-                            At Serenity Wellness Clinic, we treat the root causes of health imbalance—not just isolated symptoms. By combining modern clinical diagnostic evaluations with personalized nutrition, stress reduction therapy, and bodywork, we empower patients to achieve lasting vital health.
-                        </p>
-                        <div class="grid grid-cols-2 gap-4 pt-2">
-                            <div class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                                <i class="fa-solid fa-heart-pulse text-2xl text-teal-600 mb-1"></i>
-                                <h4 class="font-bold text-slate-900 text-sm">Integrative Care</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">Evidence-based clinical protocols</p>
-                            </div>
-                            <div class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                                <i class="fa-solid fa-user-doctor text-2xl text-teal-600 mb-1"></i>
-                                <h4 class="font-bold text-slate-900 text-sm">Dedicated Team</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">Licensed specialists across disciplines</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PRACTITIONERS DIRECTORY -->
-        <section id="practitioners" class="py-16 bg-white border-y border-slate-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Clinical Leadership</span>
-                    <h2 class="text-3xl sm:text-5xl font-handwriting font-bold text-slate-900 mt-1">Meet Our Practitioners</h2>
-                    <p class="text-sm text-slate-500 mt-2">Licensed experts dedicated to guiding your care.</p>
-                </div>
-
-                <div id="practitioners-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <!-- Injected by JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- SERVICES & THERAPIES SECTION -->
-        <section id="services" class="py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Clinical Services</span>
-                        <h2 class="text-3xl sm:text-5xl font-handwriting font-bold text-slate-900 mt-1">Services & Specialized Care</h2>
-                    </div>
-
-                    <!-- Department Tabs -->
-                    <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
-                        <button onclick="filterDepartment('all')" data-dept="all" class="department-tab px-4 py-2 text-xs font-bold rounded-xl bg-teal-600 text-white shadow-md transition">
-                            All Services
-                        </button>
-                        <button onclick="filterDepartment('primary')" data-dept="primary" class="department-tab px-4 py-2 text-xs font-bold rounded-xl bg-white text-slate-700 hover:bg-slate-100 transition">
-                            Primary Care
-                        </button>
-                        <button onclick="filterDepartment('nutrition')" data-dept="nutrition" class="department-tab px-4 py-2 text-xs font-bold rounded-xl bg-white text-slate-700 hover:bg-slate-100 transition">
-                            Nutrition
-                        </button>
-                        <button onclick="filterDepartment('mental-health')" data-dept="mental-health" class="department-tab px-4 py-2 text-xs font-bold rounded-xl bg-white text-slate-700 hover:bg-slate-100 transition">
-                            Mental Health
-                        </button>
-                        <button onclick="filterDepartment('bodywork')" data-dept="bodywork" class="department-tab px-4 py-2 text-xs font-bold rounded-xl bg-white text-slate-700 hover:bg-slate-100 transition">
-                            Bodywork
-                        </button>
-                    </div>
-                </div>
-
-                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-                    <!-- Injected by JS -->
-                </div>
-
-            </div>
-        </section>
-
-        <!-- WELLNESS QUIZ SECTION -->
-        <section id="quiz" class="py-16 bg-teal-900 text-white border-t border-teal-800 relative overflow-hidden">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-teal-300 bg-teal-950/60 px-4 py-1.5 rounded-full border border-teal-500/30 inline-block mb-3">
-                    Self-Assessment Tool
-                </span>
-                <h2 class="text-3xl sm:text-5xl font-handwriting font-bold mb-3 text-amber-100">Take Our Interactive Wellness Quiz</h2>
-                <p class="text-sm text-teal-100 max-w-xl mx-auto mb-8">Answer 3 quick questions to receive a tailored clinical treatment recommendation.</p>
-
-                <div class="bg-white text-slate-900 p-6 sm:p-8 rounded-3xl border border-teal-200 shadow-2xl text-left space-y-6 max-w-2xl mx-auto">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1">1. What is your primary health goal right now?</label>
-                        <select id="quiz-goal" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
-                            <option value="primary">Preventative Health & Comprehensive Baseline</option>
-                            <option value="nutrition">Better Digestion, Gut Health & Energy</option>
-                            <option value="stress">Stress Reduction & Mental Clarity</option>
-                            <option value="pain">Physical Muscle Tension & Pain Relief</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1">2. How often do you experience fatigue or tension?</label>
-                        <select id="quiz-freq" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
-                            <option value="daily">Daily or almost constantly</option>
-                            <option value="weekly">Multiple times per week</option>
-                            <option value="occasionally">Occasionally during busy weeks</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1">3. What care approach sounds best to you?</label>
-                        <select id="quiz-pref" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
-                            <option value="integrative">Integrative medical consultation</option>
-                            <option value="nutrition">Dietary & lifestyle adjustments</option>
-                            <option value="mental">Talk therapy & mindfulness</option>
-                            <option value="bodywork">Hands-on bodywork & massage</option>
-                        </select>
-                    </div>
-
-                    <button onclick="submitWellnessQuiz()" class="w-full py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-md">
-                        Get My Custom Match
-                    </button>
-                </div>
-
-                <div id="quiz-result-box" class="hidden max-w-2xl mx-auto">
-                    <!-- Match injected by JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="py-20">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-3xl sm:text-5xl font-handwriting font-bold text-slate-900 mb-3">Contact Serenity Wellness</h2>
-                <p class="text-sm text-slate-500 max-w-xl mx-auto mb-10">We are here to answer your health inquiries and guide your booking process.</p>
-
-                <form id="contact-form" class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm text-left space-y-4 max-w-2xl mx-auto">
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Full Name</label>
-                        <input type="text" required placeholder="John Doe" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Email Address</label>
-                        <input type="email" required placeholder="john@example.com" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Message or Question</label>
-                        <textarea rows="4" required placeholder="How can our clinical team assist you?" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full py-3.5 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-md">
-                        Send Inquiry
-                    </button>
-                </form>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- APPOINTMENT BOOKING WIZARD MODAL -->
-    <div id="booking-modal" class="fixed inset-0 bg-slate-950/70 z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xl p-6 sm:p-8 relative">
-            <button onclick="closeBookingModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-800 text-lg">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <!-- Wizard Step Indicators -->
-            <div class="flex items-center justify-center space-x-2 mb-6">
-                <div class="step-dot h-7 w-7 rounded-full text-xs font-bold flex items-center justify-center bg-teal-600 text-white">1</div>
-                <div class="h-0.5 w-8 bg-slate-200"></div>
-                <div class="step-dot h-7 w-7 rounded-full text-xs font-bold flex items-center justify-center bg-slate-200 text-slate-600">2</div>
-                <div class="h-0.5 w-8 bg-slate-200"></div>
-                <div class="step-dot h-7 w-7 rounded-full text-xs font-bold flex items-center justify-center bg-slate-200 text-slate-600">3</div>
-            </div>
-
-            <div id="booking-step-content">
-                <!-- Injected by JS -->
-            </div>
-        </div>
+  <section class="hero">
+    <h1>Care that looks at all of you.</h1>
+    <div class="hero-row">
+      <p>A physician, a dietitian, a counsellor and a bodywork therapist under one roof, so the cause of how you feel gets found instead of passed between offices.</p>
+      <div class="hero-act">
+        <a href="#start" class="button">Find your starting point</a>
+        <a href="#care" class="text-link">See the four services</a>
+      </div>
     </div>
+    <ul class="arches" id="hero-arches" aria-label="Our practitioners"></ul>
+  </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-slate-900 text-white py-10 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-            <div class="flex items-center space-x-2">
-                <span class="h-8 w-8 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold">
-                    <i class="fa-solid fa-seedling"></i>
-                </span>
-                <span class="text-xl font-handwriting font-bold">Serenity Wellness Clinic</span>
-            </div>
-            <p class="text-xs text-slate-400">&copy; 2026 Serenity Wellness Clinic. All rights reserved.</p>
+  <section id="care" class="care" aria-labelledby="care-title">
+    <div class="care-head">
+      <h2 id="care-title">Four kinds of care</h2>
+      <p>Four specialists, one clinic. Prices are per session; insured patients may pay less.</p>
+    </div>
+    <ol class="menu" id="service-menu"></ol>
+  </section>
+
+  <section id="start" class="start" aria-labelledby="start-title">
+    <div class="start-inner">
+      <div class="start-intro">
+        <h2 id="start-title">Not sure where to start?</h2>
+        <p>Three questions. We'll suggest the right first appointment and who you'll see.</p>
+      </div>
+
+      <form id="matcher" class="matcher">
+        <fieldset>
+          <legend>What would you most like help with?</legend>
+          <label class="choice"><input type="radio" name="goal" value="primary" checked><span>A full check of where my health stands</span></label>
+          <label class="choice"><input type="radio" name="goal" value="nutrition"><span>Digestion, energy or weight</span></label>
+          <label class="choice"><input type="radio" name="goal" value="stress"><span>Stress, anxiety or sleep</span></label>
+          <label class="choice"><input type="radio" name="goal" value="pain"><span>Muscle tension, pain or an injury</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>How often does it get in the way?</legend>
+          <label class="choice"><input type="radio" name="freq" value="daily" checked><span>Most days</span></label>
+          <label class="choice"><input type="radio" name="freq" value="weekly"><span>A few times a week</span></label>
+          <label class="choice"><input type="radio" name="freq" value="sometimes"><span>Now and then</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Which approach sounds most like you?</legend>
+          <label class="choice"><input type="radio" name="pref" value="integrative" checked><span>Start with a medical consultation</span></label>
+          <label class="choice"><input type="radio" name="pref" value="nutrition"><span>Change what and how I eat</span></label>
+          <label class="choice"><input type="radio" name="pref" value="mental"><span>Talk it through</span></label>
+          <label class="choice"><input type="radio" name="pref" value="bodywork"><span>Hands-on treatment</span></label>
+        </fieldset>
+      </form>
+
+      <div class="match" id="match" aria-live="polite">
+        <div class="match-arch"><img id="match-img" src="img/evelyn-reed.webp" width="900" height="1125" alt=""></div>
+        <div class="match-body">
+          <p class="match-label">We'd suggest</p>
+          <h3 id="match-title">Comprehensive Health &amp; Wellness Evaluation</h3>
+          <p id="match-desc"></p>
+          <p class="match-meta"><span id="match-with"></span> · <span id="match-length"></span> · <span id="match-price"></span></p>
+          <a href="#request" class="button" id="match-cta">Request this appointment</a>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
 
-    <!-- JavaScript Modules -->
-    <script src="js/clinic-data.js"></script>
-    <script src="js/booking-engine.js"></script>
-    <script src="js/wellness-quiz.js"></script>
-    <script src="js/clinic-app.js"></script>
+  <section id="people" class="people" aria-labelledby="people-title">
+    <h2 id="people-title">The people you'll see</h2>
+    <ul class="people-list" id="people-list"></ul>
+  </section>
+
+  <section id="request" class="request" aria-labelledby="request-title">
+    <div class="request-intro">
+      <h2 id="request-title">Request an appointment</h2>
+      <p>Pick a service and a time that suits you. The clinic confirms by email within one working day.</p>
+      <p class="privacy">Please don't include symptoms or medical history here. Your practitioner will go through that with you in person.</p>
+      <h3 class="ins-title">Insurance we accept</h3>
+      <p class="ins" id="insurance-list"></p>
+    </div>
+    <form id="booking" class="form" action="https://formspree.io/f/xblykbrv" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="Serenity Wellness appointment request">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+      <label class="field field-full">
+        <span>Service</span>
+        <select name="service" id="f-service" required></select>
+      </label>
+      <label class="field">
+        <span>Preferred date</span>
+        <input type="date" name="date" id="f-date" required>
+      </label>
+      <label class="field">
+        <span>Time of day</span>
+        <select name="time">
+          <option>Morning, 9am to 12pm</option>
+          <option>Afternoon, 1pm to 4pm</option>
+          <option>Evening, 4pm to 6:30pm</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Full name</span>
+        <input type="text" name="name" autocomplete="name" maxlength="120" required>
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" name="email" autocomplete="email" maxlength="160" required>
+      </label>
+      <label class="field">
+        <span>Phone <span class="optional">(optional)</span></span>
+        <input type="tel" name="phone" autocomplete="tel" maxlength="20">
+      </label>
+      <label class="field">
+        <span>Insurance</span>
+        <select name="insurance" id="f-insurance"></select>
+      </label>
+      <p class="error field-full" id="form-error" role="alert" hidden></p>
+      <div class="field-full form-foot">
+        <button type="submit" class="button" id="form-submit">Send request</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<footer class="end">
+  <p class="end-mark">Serenity</p>
+  <p>Wellness Clinic · Medicine, nutrition, therapy and bodywork · © <span id="year">2026</span></p>
+</footer>
+
+<script src="js/clinic-data.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
