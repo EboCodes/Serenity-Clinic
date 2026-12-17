@@ -187,3 +187,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01e
   .bar-action { padding: 0 14px; font-size: 15px; }
   .mark { font-size: 26px; }
 }
+
+/* Hero photograph: one calm image, settles in slowly */
+.hero-photo { margin-top: clamp(32px, 4vw, 56px); border-radius: 999px 999px 0 0; overflow: hidden; height: clamp(280px, 42vw, 560px); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; animation: settle 1.6s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.hero-photo figcaption { position: absolute; left: -9999px; }
+@keyframes settle { from { transform: scale(1.06); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-photo img { animation: none; } }

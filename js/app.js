@@ -7,10 +7,6 @@
 
   $('year').textContent = new Date().getFullYear();
 
-  // Hero arches: the four people
-  $('hero-arches').innerHTML = PRACTITIONERS.map((p) =>
-    `<li><img src="${esc(p.image)}" width="900" height="1215" alt="${esc(p.name)}, ${esc(p.title)}" fetchpriority="low"></li>`).join('');
-
   // Care menu
   $('service-menu').innerHTML = CLINIC_SERVICES.map((s) => {
     const p = byId(s.practitionerId);
