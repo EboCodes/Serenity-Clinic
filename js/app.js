@@ -16,7 +16,7 @@
     const p = byId(s.practitionerId);
     return `<tr>
       <td class="svc-name">${esc(s.title)}<small>${esc(s.benefits.join(' · '))}</small></td>
-      <td>${esc(short(p))}<br><small style="color:var(--ink-soft)">${esc(p.title)}</small></td>
+      <td>${esc(short(p))}<br><small style="color:var(--soft)">${esc(p.title)}</small></td>
       <td>${esc(s.duration)}</td>
       <td class="svc-price">${esc(s.price)}</td>
       <td><a href="#request" class="btn btn-sm btn-ghost" data-book="${esc(s.id)}">Book</a></td>
@@ -29,7 +29,7 @@
       <h3>${esc(p.name)}</h3>
       <p class="t-role">${esc(p.title)}</p>
       <p class="t-exp">${esc(p.experience)}</p>
-      <ul class="t-tags">${p.specialties.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      <p class="t-tags">${esc(p.specialties.join(', '))}</p>
     </li>`).join('');
 
   // Insurance
@@ -78,13 +78,15 @@
   pick(opts2[0]);
   $('match-book').addEventListener('click', (e) => { e.preventDefault(); goBook($('match-book').dataset.book); });
 
-  // Entrance
-  const parts = [...document.querySelectorAll('.sec-head, .table-wrap, .how h2, .steps li, .match-card, .team-grid > li, .insurance h2, .ins-list, .request')];
-  parts.forEach((el, i) => { el.classList.add('rise'); el.style.transitionDelay = `${(i % 4) * 60}ms`; });
-  let ticking = false;
-  const sweep = () => { ticking = false; parts.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * 0.94) el.classList.add('in'); }); };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
-  addEventListener('hashchange', sweep); requestAnimationFrame(sweep);
+  // In-page links: scroll by script so they also work inside embedded previews
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 
   // Request form → Formspree
   const form = $('booking');
