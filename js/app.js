@@ -7,6 +7,7 @@
   const short = (p) => p.name.split(',')[0];
   const today = (() => { const n = new Date(); return new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })();
 
+  const flash = (el) => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
   $('year').textContent = new Date().getFullYear();
   const prices = CLINIC_SERVICES.map((s) => parseFloat(String(s.price).replace(/[^\d.]/g, ''))).filter((n) => !isNaN(n));
   if (prices.length) $('fact-from').textContent = '$' + Math.min(...prices);
@@ -25,7 +26,7 @@
 
   // Team (portraits appear only here)
   $('team-grid').innerHTML = PRACTITIONERS.map((p) => `<li>
-      <img src="${esc(p.image)}" width="900" height="900" loading="lazy" alt="${esc(p.name)}">
+      <div class="photo"><img src="${esc(p.image)}" width="900" height="900" loading="lazy" alt="${esc(p.name)}"></div>
       <h3>${esc(p.name)}</h3>
       <p class="t-role">${esc(p.title)}</p>
       <p class="t-exp">${esc(p.experience)}</p>
@@ -46,6 +47,7 @@
   function summary() {
     const s = svc($('qb-service').value); const p = byId(s.practitionerId);
     $('qb-with').textContent = short(p); $('qb-length').textContent = s.duration; $('qb-price').textContent = s.price;
+    flash(document.querySelector('.qb-summary'));
   }
   $('qb-service').addEventListener('change', summary); summary();
   function goBook(serviceId, date) {
@@ -67,6 +69,7 @@
     $('match-name').textContent = s.title;
     $('match-meta').textContent = `with ${short(p)}, ${s.duration}, ${s.price}`;
     $('match-book').dataset.book = s.id;
+    flash(document.querySelector('.match-result'));
   }
   opts2.forEach((b, i) => {
     b.addEventListener('click', () => pick(b));

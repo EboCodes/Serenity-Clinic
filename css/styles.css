@@ -176,7 +176,27 @@ section[id], .how { scroll-margin-top: 84px; }
 .foot a { color: #fff; line-height: 2.1; }
 .foot-small { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter) 32px; font-size: 14px; color: #8c97ad; }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Motion: subtle, and never the reason something is hidden */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lift { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .hero h1, .hero-sub, .facts, .quickbook { animation: lift 700ms var(--ease-out) both; }
+  .hero-sub { animation-delay: 90ms; } .facts { animation-delay: 170ms; } .quickbook { animation-delay: 240ms; }
+  @supports (animation-timeline: view()) {
+    @keyframes settle { from { transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .sec-head, .svc-table tbody tr, .steps li, .match-card, .team-grid > li, .ins-list, .request {
+      animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+  }
+  .flash { animation: lift 320ms var(--ease-out); }
+}
+.photo { overflow: hidden; margin-bottom: 14px; background: var(--stone); }
+.photo img { margin-bottom: 0; transition: transform 700ms var(--ease-out), filter 400ms ease; }
+.team-grid > li:hover .photo img { transform: scale(1.035); filter: saturate(1); }
+.svc-table tbody tr { transition: background 200ms ease; }
+.svc-table tbody tr:hover { background: rgba(19, 37, 74, 0.025); }
+.top nav a:not(.btn) { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat; transition: background-size 250ms var(--ease-out), color 150ms ease; }
+.top nav a:not(.btn):hover { background-size: 100% 1px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .photo img, .top nav a { transition: none; } }
 
 @media (max-width: 960px) {
   .top nav a:not(.btn) { display: none; }
