@@ -222,3 +222,7 @@ section[id], .how { scroll-margin-top: 84px; }
   .qb-summary div + div { padding-left: 10px; }
   .team-grid { gap: 32px 16px; }
 }
+
+/* Portrait loading: stone placeholder, then a quick fade-in */
+.photo img.loading { opacity: 0; }
+.photo img { transition: opacity 400ms ease, transform 700ms var(--ease-out), filter 400ms ease; }

@@ -26,12 +26,20 @@
 
   // Team (portraits appear only here)
   $('team-grid').innerHTML = PRACTITIONERS.map((p) => `<li>
-      <div class="photo"><img src="${esc(p.image)}" width="900" height="900" loading="lazy" alt="${esc(p.name)}"></div>
+      <div class="photo"><img src="${esc(p.image)}" width="640" height="800" loading="lazy" decoding="async" alt="${esc(p.name)}"></div>
       <h3>${esc(p.name)}</h3>
       <p class="t-role">${esc(p.title)}</p>
       <p class="t-exp">${esc(p.experience)}</p>
       <p class="t-tags">${esc(p.specialties.join(', '))}</p>
     </li>`).join('');
+
+  // Portraits fade in once loaded; the stone tone shows until then
+  document.querySelectorAll('#team-grid img').forEach((img) => {
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add('loading');
+    const done = () => img.classList.remove('loading');
+    img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true });
+  });
 
   // Insurance
   $('ins-list').innerHTML = ACCEPTED_INSURANCE.map((i) => `<li>${esc(i)}</li>`).join('');
